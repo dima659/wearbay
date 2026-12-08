@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>wearbay — мини-приложение</title>
+<meta name="theme-color" content="#FFF8EB">
+<meta name="description" content="wearbay — ресейл-маркетплейс: лента лотов, поиск, избранное, чаты и подписка продавца.">
+<script>
+/* ============================================================
+   НАСТРОЙКИ ПОДКЛЮЧЕНИЯ — единственное место, которое нужно править
+   ------------------------------------------------------------
+   WEARBAY_API_URL — публичный адрес Edge Functions Supabase:
+                     https://YOUR-PROJECT.supabase.co/functions/v1
+   Платёжные статусы определяет сервер. Ключи service_role и
+   TELEGRAM_BOT_TOKEN сюда не попадают — только в secrets Supabase.
+   ============================================================ */
+window.WEARBAY_API_URL = '';
+</script>
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<div id="app" aria-live="polite">
+  <div class="boot-skeleton" aria-hidden="true">
+    <div class="sk-row sk-top"></div>
+    <div class="sk-row sk-search"></div>
+    <div class="sk-card"></div>
+    <div class="sk-row sk-title"></div>
+    <div class="sk-grid"><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div id="offline-bar" class="offline-bar" role="status" hidden>Нет соединения — показаны сохранённые данные</div>
+<noscript><div style="padding:24px;font-family:sans-serif">Для работы приложения включите JavaScript.</div></noscript>
+<script src="app/core.js?v=11"></script>
+<script src="app/views-feed.js?v=11"></script>
+<script src="app/views-detail.js?v=11"></script>
+<script src="app/views-flow.js?v=11"></script>
+<script src="app/views-profile.js?v=11"></script>
+<script src="app/sheets.js?v=11"></script>
+<script src="app/events.js?v=11"></script>
+</body>
+</html>
